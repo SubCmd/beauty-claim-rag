@@ -8,6 +8,10 @@ LABELS = {"가능", "위험", "판단 불가"}
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = BASE_DIR / "data" / "claim.csv"
 
+# dev와 test 차이?
+# dev : 보면서 고치는 연습문제
+# test : 고칠 때 보지 않는 시험문제
+
 
 def load():
     with open(DATA_PATH, encoding="utf-8-sig", newline="") as f:

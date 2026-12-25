@@ -1,4 +1,5 @@
 import csv
+import sys
 from pathlib import Path
 
 from claimrag.metrics import precision_recall
@@ -24,6 +25,9 @@ def predict(claim: str) -> str:
 
 with open(DATA_PATH, encoding="utf-8-sig", newline="") as f:
     rows = list(csv.DictReader(f))
+
+split = sys.argv[1] if len(sys.argv) > 1 else "dev"
+rows = [row for row in rows if row["split"] == split]
 
 actual = [row["label"] for row in rows]
 predicted = [predict(normalize_text(row["claim"])) for row in rows]
