@@ -10,7 +10,7 @@ BANNED = ["재생", "치료"]  # 내 라벨링 기준을 보고 직접 늘리기
 
 # 경로 설정
 BASE_DIR = Path(__file__).resolve().parent
-DATA_PATH = BASE_DIR / "data" / "claim.csv"
+DATA_PATH = BASE_DIR / "data" / "claim_relabel.csv"
 
 
 def predict(claim: str) -> str:
@@ -34,6 +34,7 @@ predicted = [predict(normalize_text(row["claim"])) for row in rows]
 precision, recall = precision_recall(actual, predicted, "위험")
 print(f"문구 {len(rows)}개 | 정밀도 {precision:.2f} | 재현율 {recall:.2f}")
 
-for row, guess in zip(rows, predicted):
-    if row["label"] != guess:
-        print(f"틀림: {row['claim']} | 정답 {row['label']} | 예측 {guess}")
+if split == "dev":
+    for row, guess in zip(rows, predicted):
+        if row["label"] != guess:
+            print(f"틀림: {row['claim']} | 정답 {row['label']} | 예측 {guess}")
